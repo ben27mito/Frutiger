@@ -1,3 +1,14 @@
+
 #!/bin/sh
 set -e
-/usr/local/share/tigeros/setup-theme.sh
+
+chmod +x /usr/local/share/tigeros/setup-theme.sh
+chmod +x /usr/local/bin/tiger-session
+
+mkdir -p /etc/skel/.config/openbox
+
+/bin/sh /usr/local/share/tigeros/setup-theme.sh
+
+rm -f /etc/systemd/system/multi-user.target.wants/tiger-boot-check.service
+
+systemctl enable tiger-boot-check.service
