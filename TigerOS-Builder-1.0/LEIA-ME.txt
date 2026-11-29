@@ -1,0 +1,4 @@
+TigerOS 1.0 - projeto de construção (não é ISO pronta)
+No GitHub: crie um repositório, extraia e envie TODOS os arquivos, inclusive a pasta oculta .github. Em Actions, selecione Construir e testar TigerOS e Run workflow. Se a construção e os dois testes passarem, baixe o artefato TigerOS-1.0-ISO e extraia a ISO. Em caso de falha, consulte logs. O teste verifica chegada ao espaço de usuário, não a interface gráfica nem a instalação.
+Local: Debian 12, internet, sudo bash build.sh amd64. Para testar, instale qemu-system-x86 e ovmf e execute bash test-boot.sh TigerOS-Light-amd64.iso.
+Não executado neste ambiente por ausência de rede e emulador.

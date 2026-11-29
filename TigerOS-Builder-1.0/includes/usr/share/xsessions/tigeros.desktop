@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=TigerOS Light
+Comment=Tiger Aero desktop
+Exec=/usr/local/bin/tiger-session
+Type=Application
+DesktopNames=LXDE

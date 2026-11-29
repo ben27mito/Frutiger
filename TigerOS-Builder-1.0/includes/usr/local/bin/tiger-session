@@ -1,0 +1,8 @@
+#!/bin/sh
+export XDG_CURRENT_DESKTOP=LXDE
+export DESKTOP_SESSION=tigeros
+pcmanfm --desktop --profile=TigerOS &
+lxpanel --profile TigerOS &
+nm-applet &
+/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 2>/dev/null &
+exec openbox-session

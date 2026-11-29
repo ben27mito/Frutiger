@@ -1,0 +1,8 @@
+[Unit]
+Description=TigerOS boot verification marker
+ConditionPathExists=/dev/ttyS0
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo TIGEROS_BOOT_OK > /dev/ttyS0'
+[Install]
+WantedBy=multi-user.target
