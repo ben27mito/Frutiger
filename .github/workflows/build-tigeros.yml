@@ -27,6 +27,10 @@ jobs:
       - name: Instalar emulador
         run: |
           sudo apt-get update
+
+      - name: Instalar emulador
+        run: |
+          sudo apt-get update
           sudo apt-get install -y qemu-system-x86 ovmf
 
       - name: Testar boot BIOS e UEFI
@@ -35,6 +39,7 @@ jobs:
           bash test-boot.sh TigerOS-Light-amd64.iso
 
       - name: Disponibilizar ISO
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: TigerOS-1.0-ISO
