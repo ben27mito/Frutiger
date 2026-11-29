@@ -1,0 +1,50 @@
+
+name: Construir TigerOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Baixar codigo-fonte
+        uses: actions/checkout@v4
+
+      - name: Construir ISO Linux
+        run: |
+          sudo docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work/TigerOS-Builder-1.0 \
+            debian:12 \
+            bash build.sh amd64
+
+      - name: Instalar emulador
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf
+
+      - name: Testar boot BIOS e UEFI
+        working-directory: TigerOS-Builder-1.0
+        run: |
+          bash test-boot.sh TigerOS-Light-amd64.iso
+
+      - name: Disponibilizar ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: TigerOS-1.0-ISO
+          path: TigerOS-Builder-1.0/TigerOS-Light-amd64.iso
+          if-no-files-found: error
+
+      - name: Salvar logs de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Boot-Logs
+          path: TigerOS-Builder-1.0/boot-*.log
+
